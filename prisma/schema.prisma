@@ -35,3 +35,10 @@ model File {
   folderId  Int?
   createdAt DateTime
 }
+
+model Session {
+  id        String   @id
+  sid       String   @unique
+  data      String
+  expiresAt DateTime
+}
