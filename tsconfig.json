@@ -5,6 +5,7 @@
     "lib": ["esnext"],
     "types": ["node"],
     "noEmit": true,
+    "allowImportingTsExtensions": true,
 
     // Stricter Typechecking Options
     "noUncheckedIndexedAccess": true,
