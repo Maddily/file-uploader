@@ -23,6 +23,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Import the entire Passport config module so app.ts knows about it
 import "./config/passport.ts";
+import fileRouter from "./routes/file-router.ts";
 
 // -------------- SESSION SETUP ----------------
 const sessionStore = new PrismaSessionStore(prismaClient, {
@@ -61,8 +62,7 @@ app.use(express.static(path.join(__dirname, "public/images")));
 app.use(express.static(path.join(__dirname, "public/styles")));
 app.use(express.static(path.join(__dirname, "public/scripts")));
 app.use("/", authRouter);
-
-app.get("/", (_, res) => res.send("Hello, world!"));
+app.use("/", fileRouter);
 
 app.listen(PORT, (error) => {
   if (error) throw error;
