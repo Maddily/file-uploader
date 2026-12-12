@@ -48,7 +48,6 @@ const validateUploadedFile: RequestHandler = async (
         return await rejectUpload(file.path, res);
       }
 
-      file.mimetype = detected.mime;
       return next();
     }
 
