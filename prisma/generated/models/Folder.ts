@@ -34,14 +34,14 @@ export type FolderAvgAggregateOutputType = {
 
 export type FolderSumAggregateOutputType = {
   id: number | null
-  size: number | null
+  size: bigint | null
   userId: number | null
 }
 
 export type FolderMinAggregateOutputType = {
   id: number | null
   name: string | null
-  size: number | null
+  size: bigint | null
   userId: number | null
   createdAt: Date | null
 }
@@ -49,7 +49,7 @@ export type FolderMinAggregateOutputType = {
 export type FolderMaxAggregateOutputType = {
   id: number | null
   name: string | null
-  size: number | null
+  size: bigint | null
   userId: number | null
   createdAt: Date | null
 }
@@ -190,7 +190,7 @@ export type FolderGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 export type FolderGroupByOutputType = {
   id: number
   name: string
-  size: number
+  size: bigint
   userId: number
   createdAt: Date
   _count: FolderCountAggregateOutputType | null
@@ -221,7 +221,7 @@ export type FolderWhereInput = {
   NOT?: Prisma.FolderWhereInput | Prisma.FolderWhereInput[]
   id?: Prisma.IntFilter<"Folder"> | number
   name?: Prisma.StringFilter<"Folder"> | string
-  size?: Prisma.FloatFilter<"Folder"> | number
+  size?: Prisma.BigIntFilter<"Folder"> | bigint | number
   userId?: Prisma.IntFilter<"Folder"> | number
   createdAt?: Prisma.DateTimeFilter<"Folder"> | Date | string
   files?: Prisma.FileListRelationFilter
@@ -244,7 +244,7 @@ export type FolderWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.FolderWhereInput[]
   NOT?: Prisma.FolderWhereInput | Prisma.FolderWhereInput[]
   name?: Prisma.StringFilter<"Folder"> | string
-  size?: Prisma.FloatFilter<"Folder"> | number
+  size?: Prisma.BigIntFilter<"Folder"> | bigint | number
   userId?: Prisma.IntFilter<"Folder"> | number
   createdAt?: Prisma.DateTimeFilter<"Folder"> | Date | string
   files?: Prisma.FileListRelationFilter
@@ -270,15 +270,15 @@ export type FolderScalarWhereWithAggregatesInput = {
   NOT?: Prisma.FolderScalarWhereWithAggregatesInput | Prisma.FolderScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Folder"> | number
   name?: Prisma.StringWithAggregatesFilter<"Folder"> | string
-  size?: Prisma.FloatWithAggregatesFilter<"Folder"> | number
+  size?: Prisma.BigIntWithAggregatesFilter<"Folder"> | bigint | number
   userId?: Prisma.IntWithAggregatesFilter<"Folder"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Folder"> | Date | string
 }
 
 export type FolderCreateInput = {
   name: string
-  size: number
-  createdAt: Date | string
+  size: bigint | number
+  createdAt?: Date | string
   files?: Prisma.FileCreateNestedManyWithoutFolderInput
   user: Prisma.UserCreateNestedOneWithoutFoldersInput
 }
@@ -286,15 +286,15 @@ export type FolderCreateInput = {
 export type FolderUncheckedCreateInput = {
   id?: number
   name: string
-  size: number
+  size: bigint | number
   userId: number
-  createdAt: Date | string
+  createdAt?: Date | string
   files?: Prisma.FileUncheckedCreateNestedManyWithoutFolderInput
 }
 
 export type FolderUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  size?: Prisma.FloatFieldUpdateOperationsInput | number
+  size?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   files?: Prisma.FileUpdateManyWithoutFolderNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutFoldersNestedInput
@@ -303,7 +303,7 @@ export type FolderUpdateInput = {
 export type FolderUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  size?: Prisma.FloatFieldUpdateOperationsInput | number
+  size?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   files?: Prisma.FileUncheckedUpdateManyWithoutFolderNestedInput
@@ -312,21 +312,21 @@ export type FolderUncheckedUpdateInput = {
 export type FolderCreateManyInput = {
   id?: number
   name: string
-  size: number
+  size: bigint | number
   userId: number
-  createdAt: Date | string
+  createdAt?: Date | string
 }
 
 export type FolderUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  size?: Prisma.FloatFieldUpdateOperationsInput | number
+  size?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type FolderUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  size?: Prisma.FloatFieldUpdateOperationsInput | number
+  size?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -424,12 +424,12 @@ export type FolderUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.FolderScalarWhereInput | Prisma.FolderScalarWhereInput[]
 }
 
-export type FloatFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
+export type BigIntFieldUpdateOperationsInput = {
+  set?: bigint | number
+  increment?: bigint | number
+  decrement?: bigint | number
+  multiply?: bigint | number
+  divide?: bigint | number
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -454,16 +454,16 @@ export type FolderUpdateOneWithoutFilesNestedInput = {
 
 export type FolderCreateWithoutUserInput = {
   name: string
-  size: number
-  createdAt: Date | string
+  size: bigint | number
+  createdAt?: Date | string
   files?: Prisma.FileCreateNestedManyWithoutFolderInput
 }
 
 export type FolderUncheckedCreateWithoutUserInput = {
   id?: number
   name: string
-  size: number
-  createdAt: Date | string
+  size: bigint | number
+  createdAt?: Date | string
   files?: Prisma.FileUncheckedCreateNestedManyWithoutFolderInput
 }
 
@@ -499,24 +499,24 @@ export type FolderScalarWhereInput = {
   NOT?: Prisma.FolderScalarWhereInput | Prisma.FolderScalarWhereInput[]
   id?: Prisma.IntFilter<"Folder"> | number
   name?: Prisma.StringFilter<"Folder"> | string
-  size?: Prisma.FloatFilter<"Folder"> | number
+  size?: Prisma.BigIntFilter<"Folder"> | bigint | number
   userId?: Prisma.IntFilter<"Folder"> | number
   createdAt?: Prisma.DateTimeFilter<"Folder"> | Date | string
 }
 
 export type FolderCreateWithoutFilesInput = {
   name: string
-  size: number
-  createdAt: Date | string
+  size: bigint | number
+  createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutFoldersInput
 }
 
 export type FolderUncheckedCreateWithoutFilesInput = {
   id?: number
   name: string
-  size: number
+  size: bigint | number
   userId: number
-  createdAt: Date | string
+  createdAt?: Date | string
 }
 
 export type FolderCreateOrConnectWithoutFilesInput = {
@@ -537,7 +537,7 @@ export type FolderUpdateToOneWithWhereWithoutFilesInput = {
 
 export type FolderUpdateWithoutFilesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  size?: Prisma.FloatFieldUpdateOperationsInput | number
+  size?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutFoldersNestedInput
 }
@@ -545,7 +545,7 @@ export type FolderUpdateWithoutFilesInput = {
 export type FolderUncheckedUpdateWithoutFilesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  size?: Prisma.FloatFieldUpdateOperationsInput | number
+  size?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -553,13 +553,13 @@ export type FolderUncheckedUpdateWithoutFilesInput = {
 export type FolderCreateManyUserInput = {
   id?: number
   name: string
-  size: number
-  createdAt: Date | string
+  size: bigint | number
+  createdAt?: Date | string
 }
 
 export type FolderUpdateWithoutUserInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  size?: Prisma.FloatFieldUpdateOperationsInput | number
+  size?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   files?: Prisma.FileUpdateManyWithoutFolderNestedInput
 }
@@ -567,7 +567,7 @@ export type FolderUpdateWithoutUserInput = {
 export type FolderUncheckedUpdateWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  size?: Prisma.FloatFieldUpdateOperationsInput | number
+  size?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   files?: Prisma.FileUncheckedUpdateManyWithoutFolderNestedInput
 }
@@ -575,7 +575,7 @@ export type FolderUncheckedUpdateWithoutUserInput = {
 export type FolderUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  size?: Prisma.FloatFieldUpdateOperationsInput | number
+  size?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -669,7 +669,7 @@ export type $FolderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     name: string
-    size: number
+    size: bigint
     userId: number
     createdAt: Date
   }, ExtArgs["result"]["folder"]>
@@ -1099,7 +1099,7 @@ export interface Prisma__FolderClient<T, Null = never, ExtArgs extends runtime.T
 export interface FolderFieldRefs {
   readonly id: Prisma.FieldRef<"Folder", 'Int'>
   readonly name: Prisma.FieldRef<"Folder", 'String'>
-  readonly size: Prisma.FieldRef<"Folder", 'Float'>
+  readonly size: Prisma.FieldRef<"Folder", 'BigInt'>
   readonly userId: Prisma.FieldRef<"Folder", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Folder", 'DateTime'>
 }
