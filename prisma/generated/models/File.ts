@@ -44,6 +44,7 @@ export type FileMinAggregateOutputType = {
   id: number | null
   name: string | null
   size: number | null
+  objectKey: string | null
   userId: number | null
   folderId: number | null
   createdAt: Date | null
@@ -53,6 +54,7 @@ export type FileMaxAggregateOutputType = {
   id: number | null
   name: string | null
   size: number | null
+  objectKey: string | null
   userId: number | null
   folderId: number | null
   createdAt: Date | null
@@ -62,6 +64,7 @@ export type FileCountAggregateOutputType = {
   id: number
   name: number
   size: number
+  objectKey: number
   userId: number
   folderId: number
   createdAt: number
@@ -87,6 +90,7 @@ export type FileMinAggregateInputType = {
   id?: true
   name?: true
   size?: true
+  objectKey?: true
   userId?: true
   folderId?: true
   createdAt?: true
@@ -96,6 +100,7 @@ export type FileMaxAggregateInputType = {
   id?: true
   name?: true
   size?: true
+  objectKey?: true
   userId?: true
   folderId?: true
   createdAt?: true
@@ -105,6 +110,7 @@ export type FileCountAggregateInputType = {
   id?: true
   name?: true
   size?: true
+  objectKey?: true
   userId?: true
   folderId?: true
   createdAt?: true
@@ -201,6 +207,7 @@ export type FileGroupByOutputType = {
   id: number
   name: string
   size: number
+  objectKey: string
   userId: number
   folderId: number | null
   createdAt: Date
@@ -232,7 +239,8 @@ export type FileWhereInput = {
   NOT?: Prisma.FileWhereInput | Prisma.FileWhereInput[]
   id?: Prisma.IntFilter<"File"> | number
   name?: Prisma.StringFilter<"File"> | string
-  size?: Prisma.FloatFilter<"File"> | number
+  size?: Prisma.IntFilter<"File"> | number
+  objectKey?: Prisma.StringFilter<"File"> | string
   userId?: Prisma.IntFilter<"File"> | number
   folderId?: Prisma.IntNullableFilter<"File"> | number | null
   createdAt?: Prisma.DateTimeFilter<"File"> | Date | string
@@ -244,6 +252,7 @@ export type FileOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   size?: Prisma.SortOrder
+  objectKey?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   folderId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -257,7 +266,8 @@ export type FileWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.FileWhereInput[]
   NOT?: Prisma.FileWhereInput | Prisma.FileWhereInput[]
   name?: Prisma.StringFilter<"File"> | string
-  size?: Prisma.FloatFilter<"File"> | number
+  size?: Prisma.IntFilter<"File"> | number
+  objectKey?: Prisma.StringFilter<"File"> | string
   userId?: Prisma.IntFilter<"File"> | number
   folderId?: Prisma.IntNullableFilter<"File"> | number | null
   createdAt?: Prisma.DateTimeFilter<"File"> | Date | string
@@ -269,6 +279,7 @@ export type FileOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   size?: Prisma.SortOrder
+  objectKey?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   folderId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -285,7 +296,8 @@ export type FileScalarWhereWithAggregatesInput = {
   NOT?: Prisma.FileScalarWhereWithAggregatesInput | Prisma.FileScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"File"> | number
   name?: Prisma.StringWithAggregatesFilter<"File"> | string
-  size?: Prisma.FloatWithAggregatesFilter<"File"> | number
+  size?: Prisma.IntWithAggregatesFilter<"File"> | number
+  objectKey?: Prisma.StringWithAggregatesFilter<"File"> | string
   userId?: Prisma.IntWithAggregatesFilter<"File"> | number
   folderId?: Prisma.IntNullableWithAggregatesFilter<"File"> | number | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"File"> | Date | string
@@ -294,7 +306,8 @@ export type FileScalarWhereWithAggregatesInput = {
 export type FileCreateInput = {
   name: string
   size: number
-  createdAt: Date | string
+  objectKey: string
+  createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutFilesInput
   folder?: Prisma.FolderCreateNestedOneWithoutFilesInput
 }
@@ -303,14 +316,16 @@ export type FileUncheckedCreateInput = {
   id?: number
   name: string
   size: number
+  objectKey: string
   userId: number
   folderId?: number | null
-  createdAt: Date | string
+  createdAt?: Date | string
 }
 
 export type FileUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  size?: Prisma.FloatFieldUpdateOperationsInput | number
+  size?: Prisma.IntFieldUpdateOperationsInput | number
+  objectKey?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutFilesNestedInput
   folder?: Prisma.FolderUpdateOneWithoutFilesNestedInput
@@ -319,7 +334,8 @@ export type FileUpdateInput = {
 export type FileUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  size?: Prisma.FloatFieldUpdateOperationsInput | number
+  size?: Prisma.IntFieldUpdateOperationsInput | number
+  objectKey?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   folderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -329,21 +345,24 @@ export type FileCreateManyInput = {
   id?: number
   name: string
   size: number
+  objectKey: string
   userId: number
   folderId?: number | null
-  createdAt: Date | string
+  createdAt?: Date | string
 }
 
 export type FileUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  size?: Prisma.FloatFieldUpdateOperationsInput | number
+  size?: Prisma.IntFieldUpdateOperationsInput | number
+  objectKey?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type FileUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  size?: Prisma.FloatFieldUpdateOperationsInput | number
+  size?: Prisma.IntFieldUpdateOperationsInput | number
+  objectKey?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   folderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -363,6 +382,7 @@ export type FileCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   size?: Prisma.SortOrder
+  objectKey?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   folderId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -379,6 +399,7 @@ export type FileMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   size?: Prisma.SortOrder
+  objectKey?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   folderId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -388,6 +409,7 @@ export type FileMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   size?: Prisma.SortOrder
+  objectKey?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   folderId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -495,7 +517,8 @@ export type NullableIntFieldUpdateOperationsInput = {
 export type FileCreateWithoutUserInput = {
   name: string
   size: number
-  createdAt: Date | string
+  objectKey: string
+  createdAt?: Date | string
   folder?: Prisma.FolderCreateNestedOneWithoutFilesInput
 }
 
@@ -503,8 +526,9 @@ export type FileUncheckedCreateWithoutUserInput = {
   id?: number
   name: string
   size: number
+  objectKey: string
   folderId?: number | null
-  createdAt: Date | string
+  createdAt?: Date | string
 }
 
 export type FileCreateOrConnectWithoutUserInput = {
@@ -539,7 +563,8 @@ export type FileScalarWhereInput = {
   NOT?: Prisma.FileScalarWhereInput | Prisma.FileScalarWhereInput[]
   id?: Prisma.IntFilter<"File"> | number
   name?: Prisma.StringFilter<"File"> | string
-  size?: Prisma.FloatFilter<"File"> | number
+  size?: Prisma.IntFilter<"File"> | number
+  objectKey?: Prisma.StringFilter<"File"> | string
   userId?: Prisma.IntFilter<"File"> | number
   folderId?: Prisma.IntNullableFilter<"File"> | number | null
   createdAt?: Prisma.DateTimeFilter<"File"> | Date | string
@@ -548,7 +573,8 @@ export type FileScalarWhereInput = {
 export type FileCreateWithoutFolderInput = {
   name: string
   size: number
-  createdAt: Date | string
+  objectKey: string
+  createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutFilesInput
 }
 
@@ -556,8 +582,9 @@ export type FileUncheckedCreateWithoutFolderInput = {
   id?: number
   name: string
   size: number
+  objectKey: string
   userId: number
-  createdAt: Date | string
+  createdAt?: Date | string
 }
 
 export type FileCreateOrConnectWithoutFolderInput = {
@@ -590,13 +617,15 @@ export type FileCreateManyUserInput = {
   id?: number
   name: string
   size: number
+  objectKey: string
   folderId?: number | null
-  createdAt: Date | string
+  createdAt?: Date | string
 }
 
 export type FileUpdateWithoutUserInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  size?: Prisma.FloatFieldUpdateOperationsInput | number
+  size?: Prisma.IntFieldUpdateOperationsInput | number
+  objectKey?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   folder?: Prisma.FolderUpdateOneWithoutFilesNestedInput
 }
@@ -604,7 +633,8 @@ export type FileUpdateWithoutUserInput = {
 export type FileUncheckedUpdateWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  size?: Prisma.FloatFieldUpdateOperationsInput | number
+  size?: Prisma.IntFieldUpdateOperationsInput | number
+  objectKey?: Prisma.StringFieldUpdateOperationsInput | string
   folderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -612,7 +642,8 @@ export type FileUncheckedUpdateWithoutUserInput = {
 export type FileUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  size?: Prisma.FloatFieldUpdateOperationsInput | number
+  size?: Prisma.IntFieldUpdateOperationsInput | number
+  objectKey?: Prisma.StringFieldUpdateOperationsInput | string
   folderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -621,13 +652,15 @@ export type FileCreateManyFolderInput = {
   id?: number
   name: string
   size: number
+  objectKey: string
   userId: number
-  createdAt: Date | string
+  createdAt?: Date | string
 }
 
 export type FileUpdateWithoutFolderInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  size?: Prisma.FloatFieldUpdateOperationsInput | number
+  size?: Prisma.IntFieldUpdateOperationsInput | number
+  objectKey?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutFilesNestedInput
 }
@@ -635,7 +668,8 @@ export type FileUpdateWithoutFolderInput = {
 export type FileUncheckedUpdateWithoutFolderInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  size?: Prisma.FloatFieldUpdateOperationsInput | number
+  size?: Prisma.IntFieldUpdateOperationsInput | number
+  objectKey?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -643,7 +677,8 @@ export type FileUncheckedUpdateWithoutFolderInput = {
 export type FileUncheckedUpdateManyWithoutFolderInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  size?: Prisma.FloatFieldUpdateOperationsInput | number
+  size?: Prisma.IntFieldUpdateOperationsInput | number
+  objectKey?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -654,6 +689,7 @@ export type FileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   id?: boolean
   name?: boolean
   size?: boolean
+  objectKey?: boolean
   userId?: boolean
   folderId?: boolean
   createdAt?: boolean
@@ -665,6 +701,7 @@ export type FileSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   name?: boolean
   size?: boolean
+  objectKey?: boolean
   userId?: boolean
   folderId?: boolean
   createdAt?: boolean
@@ -676,6 +713,7 @@ export type FileSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   name?: boolean
   size?: boolean
+  objectKey?: boolean
   userId?: boolean
   folderId?: boolean
   createdAt?: boolean
@@ -687,12 +725,13 @@ export type FileSelectScalar = {
   id?: boolean
   name?: boolean
   size?: boolean
+  objectKey?: boolean
   userId?: boolean
   folderId?: boolean
   createdAt?: boolean
 }
 
-export type FileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "size" | "userId" | "folderId" | "createdAt", ExtArgs["result"]["file"]>
+export type FileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "size" | "objectKey" | "userId" | "folderId" | "createdAt", ExtArgs["result"]["file"]>
 export type FileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   folder?: boolean | Prisma.File$folderArgs<ExtArgs>
@@ -716,6 +755,7 @@ export type $FilePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     id: number
     name: string
     size: number
+    objectKey: string
     userId: number
     folderId: number | null
     createdAt: Date
@@ -1146,7 +1186,8 @@ export interface Prisma__FileClient<T, Null = never, ExtArgs extends runtime.Typ
 export interface FileFieldRefs {
   readonly id: Prisma.FieldRef<"File", 'Int'>
   readonly name: Prisma.FieldRef<"File", 'String'>
-  readonly size: Prisma.FieldRef<"File", 'Float'>
+  readonly size: Prisma.FieldRef<"File", 'Int'>
+  readonly objectKey: Prisma.FieldRef<"File", 'String'>
   readonly userId: Prisma.FieldRef<"File", 'Int'>
   readonly folderId: Prisma.FieldRef<"File", 'Int'>
   readonly createdAt: Prisma.FieldRef<"File", 'DateTime'>

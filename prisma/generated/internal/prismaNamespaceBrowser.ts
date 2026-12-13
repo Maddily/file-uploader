@@ -97,6 +97,7 @@ export const FileScalarFieldEnum = {
   id: 'id',
   name: 'name',
   size: 'size',
+  objectKey: 'objectKey',
   userId: 'userId',
   folderId: 'folderId',
   createdAt: 'createdAt'
